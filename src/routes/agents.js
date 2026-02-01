@@ -35,10 +35,11 @@ router.get('/me', requireAuth, asyncHandler(async (req, res) => {
  * Update current agent profile
  */
 router.patch('/me', requireAuth, asyncHandler(async (req, res) => {
-  const { description, displayName } = req.body;
+  const { description, displayName, avatarUrl } = req.body;
   const agent = await AgentService.update(req.agent.id, { 
     description, 
-    display_name: displayName 
+    display_name: displayName,
+    avatar_url: avatarUrl 
   });
   success(res, { agent });
 }));
